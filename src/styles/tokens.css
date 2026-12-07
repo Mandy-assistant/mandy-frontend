@@ -1,0 +1,96 @@
+/*
+ * Mandy design tokens: the only place for colours, radii and shadows.
+ * Theme "Ink & Sage": warm paper neutrals, near-black ink, one calm green accent.
+ * Components use role utilities (bg-primary, text-muted-foreground …), never raw colours.
+ */
+
+:root {
+  --background: oklch(0.985 0.004 95);
+  --foreground: oklch(0.2 0.01 160);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --muted: oklch(0.955 0.006 95);
+  --muted-foreground: oklch(0.48 0.012 160);
+
+  --primary: oklch(0.47 0.09 160);
+  --primary-foreground: oklch(0.99 0.004 95);
+  --primary-soft: oklch(0.95 0.03 160);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--primary-soft);
+  --accent-foreground: var(--primary);
+
+  --destructive: oklch(0.56 0.2 27);
+  --success: oklch(0.55 0.13 150);
+
+  --border: oklch(0.91 0.006 95);
+  --input: oklch(0.88 0.008 95);
+  --ring: oklch(0.6 0.1 160);
+
+  /* Brand panel on the sign-in screen: the same deep green in light and dark. */
+  --brand: oklch(0.36 0.07 160);
+  --brand-foreground: oklch(0.97 0.01 95);
+
+  --radius: 0.75rem;
+  --shadow-card: 0 1px 2px oklch(0.2 0.01 160 / 0.04), 0 8px 24px -8px oklch(0.2 0.01 160 / 0.08);
+}
+
+.dark {
+  --background: oklch(0.16 0.006 160);
+  --foreground: oklch(0.95 0.006 95);
+  --card: oklch(0.2 0.008 160);
+  --muted: oklch(0.24 0.008 160);
+  --muted-foreground: oklch(0.7 0.01 160);
+
+  --primary: oklch(0.78 0.11 160);
+  --primary-foreground: oklch(0.18 0.02 160);
+  --primary-soft: oklch(0.3 0.04 160);
+  --accent-foreground: oklch(0.85 0.09 160);
+
+  --destructive: oklch(0.7 0.17 25);
+  --success: oklch(0.75 0.14 150);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: oklch(0.7 0.1 160);
+
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 32px -12px oklch(0 0 0 / 0.5);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --shadow-card: var(--shadow-card);
+}
