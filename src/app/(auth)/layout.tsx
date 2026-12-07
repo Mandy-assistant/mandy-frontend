@@ -1,23 +1,39 @@
-import { Orb } from "@/components/shared/Orb";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { Logo } from "@/components/Logo";
 
-/** Full-screen dark stage with aurora blobs, shared by unlock, setup and recover. */
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
-    <div className="dark relative grid min-h-dvh place-items-center overflow-hidden bg-stage px-4 py-24 text-stage-foreground">
-      <div aria-hidden className="aurora -top-[16vmax] -right-[10vmax] size-[46vmax] bg-[#7c5cff] opacity-45" />
-      <div aria-hidden className="aurora -bottom-[14vmax] -left-[10vmax] size-[36vmax] bg-[#22d3ee] opacity-30 [animation-delay:-5s]" />
-      <div aria-hidden className="aurora -top-[6vmax] left-[12vmax] size-[22vmax] bg-[#e05bd0] opacity-15 [animation-delay:-9s]" />
+    <div className="grid min-h-dvh lg:grid-cols-[1.05fr_1fr]">
+      {/* Brand panel (desktop only) */}
+      <aside className="relative hidden overflow-hidden bg-brand p-12 text-brand-foreground lg:flex lg:flex-col">
+        <div className="pointer-events-none absolute inset-0 bg-dots opacity-60" />
+        <div className="pointer-events-none absolute -right-32 -bottom-32 size-[28rem] rounded-full bg-white/10 blur-3xl" />
 
-      <div className="absolute top-[max(28px,env(safe-area-inset-top))] left-7 flex items-center gap-2.5 font-semibold">
-        <Orb size={28} />
-        Mandy
-      </div>
+        <Logo className="relative" inverted />
 
-      <main className="relative w-full max-w-[420px]">{children}</main>
+        <div className="relative mt-auto max-w-md">
+          <p className="text-4xl leading-[1.15] font-semibold tracking-tight">
+            Your day, your goals,
+            <br />
+            one calm place.
+          </p>
+          <p className="mt-4 text-base text-brand-foreground/75">
+            Mandy keeps your study plan, job search and career growth together, so you can focus on what&apos;s next.
+          </p>
+        </div>
 
-      <p className="absolute right-4 bottom-[max(24px,env(safe-area-inset-bottom))] left-4 text-center text-xs text-stage-muted">
-        Passwordless. Passkeys use Face ID, Touch ID or Windows Hello, and only a public key is stored on the server.
-      </p>
+        <p className="relative mt-12 text-xs text-brand-foreground/60">Private by design · Only you can sign in</p>
+      </aside>
+
+      {/* Form side */}
+      <main className="flex min-w-0 flex-col p-6 sm:p-10">
+        <div className="flex items-center justify-between">
+          <Logo className="lg:invisible" />
+          <ThemeToggle />
+        </div>
+        <div className="flex flex-1 items-center justify-center py-12">{children}</div>
+        <p className="text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Mandy</p>
+      </main>
     </div>
   );
 }

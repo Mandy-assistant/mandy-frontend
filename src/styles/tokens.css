@@ -1,208 +1,96 @@
 /*
- * Mandy design tokens — the only file to edit for colours, radii, shadows and type.
- * Values match the Figma file (Design System page) and ~/mandy-design/mandy-prototype.html.
- *
- *   1. Roles   what a colour is for (--primary, --border …), light in :root, dark in .dark
- *   2. Bridge  roles as Tailwind utilities (bg-primary, text-muted-foreground, bg-status-offer …)
- *
- * Components use role utilities only — never hex values.
+ * Mandy design tokens: the only place for colours, radii and shadows.
+ * Theme "Ink & Sage": warm paper neutrals, near-black ink, one calm green accent.
+ * Components use role utilities (bg-primary, text-muted-foreground …), never raw colours.
  */
 
-/* 1. Roles --------------------------------------------------------------- */
 :root {
-  /* Surfaces */
-  --background: #f7f7fb;
-  --foreground: #0f0e17;
-  --surface: #ffffff;
-  --surface-2: #f1f0f7;
-  --surface-hover: #ebe9f4;
-  --card: var(--surface);
+  --background: oklch(0.985 0.004 95);
+  --foreground: oklch(0.2 0.01 160);
+  --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
-  --popover: var(--surface);
+  --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --muted: var(--surface-2);
-  --muted-foreground: #615e78; /* AA on background + surface-2 */
-  --glass: rgb(255 255 255 / 0.86);
+  --muted: oklch(0.955 0.006 95);
+  --muted-foreground: oklch(0.48 0.012 160);
 
-  /* Brand */
-  --primary: #7c5cff;
-  --primary-strong: #6a46ff; /* text on light surfaces, AA */
-  --primary-foreground: #ffffff;
-  --primary-soft: #eee9ff;
-  --cyan: #06b6d4;
-  --cyan-soft: #e0f7fb;
-  --secondary: var(--surface-2);
+  --primary: oklch(0.47 0.09 160);
+  --primary-foreground: oklch(0.99 0.004 95);
+  --primary-soft: oklch(0.95 0.03 160);
+  --secondary: var(--muted);
   --secondary-foreground: var(--foreground);
-  /* shadcn "accent" = hover/selected background in menus and lists */
   --accent: var(--primary-soft);
-  --accent-foreground: var(--primary-strong);
+  --accent-foreground: var(--primary);
 
-  /* Status */
-  --success: #16a34a;
-  --success-soft: #dcfce7;
-  --warning: #b45309;
-  --warning-soft: #fef3c7;
-  --destructive: #dc2626;
-  --destructive-soft: #fee2e2;
-  --error: var(--destructive);
-  --info: #2563eb;
-  --info-soft: #dbeafe;
+  --destructive: oklch(0.56 0.2 27);
+  --success: oklch(0.55 0.13 150);
 
-  /* Job pipeline */
-  --status-saved: #8a87a0;
-  --status-applied: var(--info);
-  --status-interview: #d97706;
-  --status-offer: var(--success);
-  --status-rejected: var(--destructive);
+  --border: oklch(0.91 0.006 95);
+  --input: oklch(0.88 0.008 95);
+  --ring: oklch(0.6 0.1 160);
 
-  /* Task priority */
-  --priority-high: var(--destructive);
-  --priority-medium: #d97706;
-  --priority-low: var(--success);
+  /* Brand panel on the sign-in screen: the same deep green in light and dark. */
+  --brand: oklch(0.36 0.07 160);
+  --brand-foreground: oklch(0.97 0.01 95);
 
-  /* Lines */
-  --border: #e6e4ef;
-  --input: #dedbea;
-  --ring: var(--primary);
-
-  /* Dark "focus" card and unlock stage (dark in both themes) */
-  --focus-bg: #14121f;
-  --focus-foreground: #f4f3fa;
-  --focus-muted: #a7a4bd;
-  --stage-bg: #0b0a12;
-  --stage-foreground: #f4f3fa;
-  --stage-muted: #a7a4bd;
-  --stage-line: rgb(255 255 255 / 0.12);
-
-  /* Effects */
-  --gradient-brand: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
-  --shadow-card: 0 1px 2px rgb(15 13 38 / 0.05), 0 8px 24px -4px rgb(15 13 38 / 0.07);
-  --shadow-pop: 0 18px 44px -10px rgb(15 13 38 / 0.22);
-  --shadow-glow: 0 10px 28px -8px rgb(124 92 255 / 0.6);
+  --radius: 0.75rem;
+  --shadow-card: 0 1px 2px oklch(0.2 0.01 160 / 0.04), 0 8px 24px -8px oklch(0.2 0.01 160 / 0.08);
 }
 
 .dark {
-  --background: #0b0a12;
-  --foreground: #f4f3fa;
-  --surface: #14121f;
-  --surface-2: #1c1a2b;
-  --surface-hover: #242238;
-  --muted-foreground: #a7a4bd;
-  --glass: rgb(20 18 31 / 0.86);
+  --background: oklch(0.16 0.006 160);
+  --foreground: oklch(0.95 0.006 95);
+  --card: oklch(0.2 0.008 160);
+  --muted: oklch(0.24 0.008 160);
+  --muted-foreground: oklch(0.7 0.01 160);
 
-  --primary: #8b70ff;
-  --primary-strong: #a895ff;
-  --primary-foreground: #ffffff;
-  --primary-soft: #241c4a;
-  --cyan: #22d3ee;
-  --cyan-soft: #0e2e36;
+  --primary: oklch(0.78 0.11 160);
+  --primary-foreground: oklch(0.18 0.02 160);
+  --primary-soft: oklch(0.3 0.04 160);
+  --accent-foreground: oklch(0.85 0.09 160);
 
-  --success: #22c55e;
-  --success-soft: #0f2a1a;
-  --warning: #fbbf24;
-  --warning-soft: #2e2410;
-  --destructive: #f87171;
-  --destructive-soft: #2e1416;
-  --info: #60a5fa;
-  --info-soft: #122340;
+  --destructive: oklch(0.7 0.17 25);
+  --success: oklch(0.75 0.14 150);
 
-  --status-saved: #8a87a0;
-  --status-interview: #fbbf24;
-  --priority-medium: #fbbf24;
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: oklch(0.7 0.1 160);
 
-  --border: #2a2740;
-  --input: #34304d;
-
-  --focus-bg: #1c1a2b;
-
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -4px rgb(0 0 0 / 0.35);
-  --shadow-pop: 0 18px 44px -10px rgb(0 0 0 / 0.6);
-  --shadow-glow: 0 10px 28px -8px rgb(139 112 255 / 0.55);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 32px -12px oklch(0 0 0 / 0.5);
 }
 
-/* 2. Bridge -------------------------------------------------------------- */
 @theme inline {
-  /* next/font sets these on <html> (see app/layout.tsx) */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-surface-hover: var(--surface-hover);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-  --color-glass: var(--glass);
-
   --color-primary: var(--primary);
-  --color-primary-strong: var(--primary-strong);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
-  --color-cyan: var(--cyan);
-  --color-cyan-soft: var(--cyan-soft);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-
-  --color-success: var(--success);
-  --color-success-soft: var(--success-soft);
-  --color-warning: var(--warning);
-  --color-warning-soft: var(--warning-soft);
   --color-destructive: var(--destructive);
-  --color-destructive-soft: var(--destructive-soft);
-  --color-error: var(--error);
-  --color-info: var(--info);
-  --color-info-soft: var(--info-soft);
-
-  --color-status-saved: var(--status-saved);
-  --color-status-applied: var(--status-applied);
-  --color-status-interview: var(--status-interview);
-  --color-status-offer: var(--status-offer);
-  --color-status-rejected: var(--status-rejected);
-  --color-priority-high: var(--priority-high);
-  --color-priority-medium: var(--priority-medium);
-  --color-priority-low: var(--priority-low);
-
+  --color-success: var(--success);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-focus: var(--focus-bg);
-  --color-focus-foreground: var(--focus-foreground);
-  --color-focus-muted: var(--focus-muted);
-  --color-stage: var(--stage-bg);
-  --color-stage-foreground: var(--stage-foreground);
-  --color-stage-muted: var(--stage-muted);
-  --color-stage-line: var(--stage-line);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
 
   --shadow-card: var(--shadow-card);
-  --shadow-pop: var(--shadow-pop);
-  --shadow-glow: var(--shadow-glow);
-
-  --radius: 12px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-2xl: 28px;
-
-  --container-page: 82.5rem;
-
-  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Utilities that Tailwind can't express from tokens alone */
-@utility bg-brand-gradient {
-  background-image: var(--gradient-brand);
-}
-@utility text-brand-gradient {
-  background-image: var(--gradient-brand);
-  background-clip: text;
-  color: transparent;
 }
