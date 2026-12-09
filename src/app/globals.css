@@ -38,3 +38,11 @@
   background-image: radial-gradient(color-mix(in oklch, currentColor 18%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
 }
+
+/* Horizontal chip rows scroll by touch/trackpad without a visible bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
