@@ -42,6 +42,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except the API rewrite, the logout handler, Next internals and static files.
-  matcher: ["/((?!api/|auth/|_next/|favicon.ico|icon|.*\\.[\\w]+$).*)"],
+  // Everything except the API rewrite, the logout handler, the PWA offline page (the service worker
+  // precaches it, possibly before sign-in), Next internals and static files.
+  matcher: ["/((?!api/|auth/|offline$|_next/|favicon.ico|icon|.*\\.[\\w]+$).*)"],
 };

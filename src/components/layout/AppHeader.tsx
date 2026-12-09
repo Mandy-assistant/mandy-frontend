@@ -4,6 +4,7 @@ import { Home, LogOut, Newspaper } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
+import { InstallButton } from "@/components/pwa/pwa";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/utils/cn";
 
@@ -41,6 +42,7 @@ export function AppHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
+          <InstallButton />
           <ThemeToggle />
           <form action="/auth/logout" method="post">
             <button

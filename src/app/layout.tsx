@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   title: { default: "Mandy", template: "%s · Mandy" },
   description: "Mandy — your personal assistant.",
   applicationName: "Mandy",
+  appleWebApp: { capable: true, title: "Mandy", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
