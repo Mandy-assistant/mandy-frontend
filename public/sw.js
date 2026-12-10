@@ -5,8 +5,9 @@
  * - Images, fonts and icons: stale-while-revalidate, capped.
  * - Pages: network first (with navigation preload), then the last good copy, then /offline.
  * - Signing out (POST /auth/logout) drops the cached pages, so a shared device can't show them offline.
+ * - Push: shows job-mail notifications from the API, and opens /mail?id=… when one is tapped.
  */
-const VERSION = "mandy-v2";
+const VERSION = "mandy-v3";
 const STATIC = `${VERSION}-static`;
 const PAGES = `${VERSION}-pages`;
 const MEDIA = `${VERSION}-media`;
@@ -95,4 +96,67 @@ self.addEventListener("fetch", (event) => {
     return event.respondWith(cacheFirst(request));
   if (["image", "font"].includes(request.destination) || url.pathname.startsWith("/icons/"))
     return event.respondWith(staleWhileRevalidate(event));
+});
+
+// --- Push notifications ----------------------------------------------------------
+
+const notifyOpenClients = async (message) => {
+  const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  for (const client of windows) client.postMessage(message);
+};
+
+self.addEventListener("push", (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = { body: event.data ? event.data.text() : "" };
+  }
+  // Always show something: browsers penalise pushes that don't display a notification.
+  const title = data.title || "New job email";
+  event.waitUntil(
+    Promise.all([
+      self.registration.showNotification(title, {
+        body: data.body || "Open Mandy to see it.",
+        tag: data.tag || "job-mail",
+        icon: "/icons/icon-192.png",
+        badge: "/icons/icon-192.png",
+        data: { url: data.url || "/mail" },
+      }),
+      notifyOpenClients({ type: "job-mail", category: data.category }),
+    ]),
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = new URL(event.notification.data?.url || "/mail", self.location.origin).href;
+  event.waitUntil(
+    (async () => {
+      const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+      const existing = windows.find((c) => new URL(c.url).origin === self.location.origin);
+      if (existing) {
+        await existing.focus();
+        return existing.navigate(target);
+      }
+      return self.clients.openWindow(target);
+    })(),
+  );
+});
+
+// The browser rotated the subscription: subscribe again with the same key and tell the API.
+self.addEventListener("pushsubscriptionchange", (event) => {
+  event.waitUntil(
+    (async () => {
+      const key = event.oldSubscription?.options?.applicationServerKey;
+      if (!key) return;
+      const subscription = await self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+      await fetch("/api/v1/push/subscriptions", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(subscription.toJSON()),
+      });
+    })(),
+  );
 });

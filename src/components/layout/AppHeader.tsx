@@ -1,21 +1,24 @@
 "use client";
 
-import { Home, LogOut, Newspaper } from "lucide-react";
+import { Home, LogOut, Mail, Newspaper } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { InstallButton } from "@/components/pwa/pwa";
+import { useMailSummary } from "@/features/mail/use-mail-summary";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { cn } from "@/utils/cn";
 
 const NAV = [
   { href: "/", label: "Home", icon: Home },
   { href: "/news", label: "News", icon: Newspaper },
+  { href: "/mail", label: "Job mail", icon: Mail },
 ] as const;
 
 export function AppHeader() {
   const pathname = usePathname();
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const unread = useMailSummary()?.unread_count ?? 0;
 
   return (
     <header className="sticky top-0 z-30 border-b bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
@@ -35,8 +38,23 @@ export function AppHeader() {
                 isActive(href) ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
-              <Icon className="size-4" />
+              <span className="relative">
+                <Icon className="size-4" />
+                {href === "/mail" && unread > 0 && (
+                  <span className="absolute -top-1.5 -right-2 min-w-4 rounded-full bg-primary px-1 text-center text-[0.6rem] leading-4 font-semibold text-primary-foreground tabular-nums sm:hidden">
+                    {unread > 99 ? "99+" : unread}
+                  </span>
+                )}
+              </span>
               <span className="max-sm:hidden">{label}</span>
+              {href === "/mail" && unread > 0 && (
+                <span
+                  className="rounded-full bg-primary px-1.5 text-[0.7rem] leading-5 font-semibold text-primary-foreground tabular-nums max-sm:hidden"
+                  aria-label={`${unread} unread`}
+                >
+                  {unread > 99 ? "99+" : unread}
+                </span>
+              )}
             </Link>
           ))}
         </nav>
